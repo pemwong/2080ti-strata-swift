@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Multi-turn KV cache: time-to-first-token per round, ~4K-token document, Strata Swift-1.5 IQ3_S">
+  <rect width="920" height="440" fill="#ffffff"/>
+  <text x="24" y="34" font-size="19" font-weight="700" fill="#1a1a1a">Multi-turn KV reuse — TTFT per round (s, lower is better)</text>
+  <text x="24" y="56" font-size="12.5" fill="#666">~4K-token document re-sent across turns · default --conversation-cache-min-tokens 1024 · RTX 2080 Ti 22G</text>
+
+  <!-- y grid: baseline y=340 (0), top y=80 (3.5); y = 340 - value/3.5*260 -->
+  <g stroke="#e6e6e6" stroke-width="1">
+    <line x1="80" y1="340" x2="700" y2="340"/>
+    <line x1="80" y1="266"  x2="700" y2="266"/>
+    <line x1="80" y1="193"  x2="700" y2="193"/>
+    <line x1="80" y1="120"  x2="700" y2="120"/>
+    <line x1="80" y1="80"   x2="700" y2="80"/>
+  </g>
+  <g font-size="11" fill="#888" text-anchor="end">
+    <text x="74" y="344">0.0</text>
+    <text x="74" y="270">1.0</text>
+    <text x="74" y="197">2.0</text>
+    <text x="74" y="124">3.0</text>
+    <text x="74" y="84">3.5</text>
+  </g>
+
+  <!-- line: 3.26, 0.39, 0.38, 0.47 at x=150,330,510,690 -->
+  <polyline points="150,97.9 330,311.0 510,311.8 690,305.1" fill="none" stroke="#2ea44f" stroke-width="3"/>
+  <g fill="#2ea44f">
+    <circle cx="150" cy="97.9" r="6"/>
+    <circle cx="330" cy="311.0" r="6"/>
+    <circle cx="510" cy="311.8" r="6"/>
+    <circle cx="690" cy="305.1" r="6"/>
+  </g>
+  <g font-size="12.5" fill="#1a7f37" text-anchor="middle" font-weight="700">
+    <text x="150" y="86">3.26</text>
+    <text x="330" y="332">0.39</text>
+    <text x="510" y="332">0.38</text>
+    <text x="690" y="332">0.47</text>
+  </g>
+
+  <!-- -88% arrow r1->r2 -->
+  <g stroke="#555" stroke-width="1.4" fill="#555">
+    <line x1="190" y1="120" x2="295" y2="300"/>
+    <text x="180" y="200" font-size="12.5" fill="#1a7f37" font-weight="700" stroke="none">−88% from round 2</text>
+  </g>
+
+  <!-- x axis + labels -->
+  <line x1="80" y1="340" x2="700" y2="340" stroke="#333" stroke-width="1.4"/>
+  <g font-size="12" fill="#555" text-anchor="middle">
+    <text x="150" y="362">round 1</text>
+    <text x="330" y="362">round 2</text>
+    <text x="510" y="362">round 3</text>
+    <text x="690" y="362">round 4</text>
+  </g>
+
+  <!-- side callout: mid-length requests with min-tokens 192 -->
+  <g>
+    <rect x="716" y="92" width="188" height="150" rx="10" fill="#f2fbf4" stroke="#2ea44f" stroke-width="1.4"/>
+    <text x="730" y="118" font-size="13" font-weight="700" fill="#1a7f37">mid-length (192–1024 tk)</text>
+    <text x="730" y="140" font-size="11.5" fill="#444">round-2 TTFT, default 1024:</text>
+    <text x="730" y="162" font-size="16" font-weight="700" fill="#444">0.33 s</text>
+    <text x="730" y="190" font-size="11.5" fill="#444">with --conversation-cache-</text>
+    <text x="730" y="205" font-size="11.5" fill="#444">min-tokens 192 (adopted):</text>
+    <text x="730" y="230" font-size="16" font-weight="700" fill="#1a7f37">0.15 s  ✓ adopted</text>
+  </g>
+
+  <text x="24" y="420" font-size="10.5" fill="#888">Source: data/ab-results-supplement.csv · engine log: "prompt 280 tokens = 275 reused + 5 read" · single box</text>
+</svg>

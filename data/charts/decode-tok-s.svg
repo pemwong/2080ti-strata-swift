@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Decode throughput A/B on RTX 2080 Ti 22G, Strata 0.2.23 / engine 0.1.70, Swift-1.5 IQ3_S">
+  <rect width="920" height="460" fill="#ffffff"/>
+  <text x="24" y="34" font-size="19" font-weight="700" fill="#1a1a1a">Decode throughput — A/B (tok/s, higher is better)</text>
+  <text x="24" y="56" font-size="12.5" fill="#666">RTX 2080 Ti 22G · Strata 0.2.23 / engine 0.1.70 · Swift-1.5 IQ3_S · median of chat/code/tool probes</text>
+
+  <!-- y axis grid -->
+  <g stroke="#e6e6e6" stroke-width="1">
+    <line x1="70" y1="360" x2="895" y2="360"/>
+    <line x1="70" y1="288" x2="895" y2="288"/>
+    <line x1="70" y1="216" x2="895" y2="216"/>
+    <line x1="70" y1="144" x2="895" y2="144"/>
+    <line x1="70" y1="72"  x2="895" y2="72"/>
+  </g>
+  <g font-size="11" fill="#888" text-anchor="end">
+    <text x="64" y="364">0</text>
+    <text x="64" y="292">18</text>
+    <text x="64" y="220">36</text>
+    <text x="64" y="148">54</text>
+    <text x="64" y="76">72</text>
+  </g>
+  <!-- baseline y=360 (0), top y=72 (72) ; y = 360 - value/72*288 -->
+
+  <!-- bars: x start 95, slot 88, width 56 -->
+  <g>
+    <!-- baseline 50.52 -> y=157.9 -->
+    <rect x="95"  y="157.9" width="56" height="202.1" fill="#9aa0a6"/>
+    <!-- tail7 62.80 -> y=88.8 (ADOPTED, green) -->
+    <rect x="183" y="88.8"  width="56" height="271.2" fill="#2ea44f"/>
+    <!-- confirm 59.43 -> y=102.3 -->
+    <rect x="271" y="102.3" width="56" height="257.7" fill="#c0c4c9"/>
+    <!-- suffix-draft 57.58 -> y=109.7 -->
+    <rect x="359" y="109.7" width="56" height="250.3" fill="#e8a33d"/>
+    <!-- convcache4096 55.64 -> y=117.4 -->
+    <rect x="447" y="117.4" width="56" height="242.6" fill="#e8a33d"/>
+    <!-- spec-min-p0.80 54.67 -> y=121.3 -->
+    <rect x="535" y="121.3" width="56" height="238.7" fill="#e8a33d"/>
+    <!-- kv q4_0 54.59 -> y=121.6 -->
+    <rect x="623" y="121.6" width="56" height="238.4" fill="#e8a33d"/>
+    <!-- dotx4 off 54.46 -> y=122.1 -->
+    <rect x="711" y="122.1" width="56" height="237.9" fill="#e8a33d"/>
+    <!-- sm75 off 54.51 -> y=121.9 -->
+    <rect x="799" y="121.9" width="56" height="238.1" fill="#e8a33d"/>
+  </g>
+
+  <!-- value labels -->
+  <g font-size="11.5" fill="#333" text-anchor="middle" font-weight="600">
+    <text x="123" y="152">50.5</text>
+    <text x="211" y="83"  fill="#1a7f37">62.8</text>
+    <text x="299" y="97"  fill="#1a7f37">59.4</text>
+    <text x="387" y="104">57.6</text>
+    <text x="475" y="112">55.6</text>
+    <text x="563" y="116">54.7</text>
+    <text x="651" y="116">54.6</text>
+    <text x="739" y="116">54.5</text>
+    <text x="827" y="116">54.5</text>
+  </g>
+
+  <!-- adopted callout -->
+  <g>
+    <text x="211" y="70" font-size="11.5" fill="#1a7f37" text-anchor="middle" font-weight="700">✓ +24% vs baseline</text>
+  </g>
+
+  <!-- x labels (2 lines) -->
+  <g font-size="10" fill="#555" text-anchor="middle">
+    <text x="123" y="378">baseline</text>
+    <text x="123" y="391">(tail OFF)</text>
+    <text x="211" y="378" fill="#1a7f37">tail_skip=7</text>
+    <text x="211" y="391" fill="#1a7f37">ADOPTED</text>
+    <text x="299" y="378">tail7</text>
+    <text x="299" y="391">re-confirm</text>
+    <text x="387" y="378">suffix-</text>
+    <text x="387" y="391">draft 64</text>
+    <text x="475" y="378">conv-cache</text>
+    <text x="475" y="391">4096</text>
+    <text x="563" y="378">spec-min-p</text>
+    <text x="563" y="391">0.80</text>
+    <text x="651" y="378">kv q4_0</text>
+    <text x="739" y="378">DOT_X4</text>
+    <text x="739" y="391">off</text>
+    <text x="827" y="378">SM75_PERF</text>
+    <text x="827" y="391">off</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="11" fill="#444">
+    <rect x="640" y="34" width="13" height="13" fill="#9aa0a6"/><text x="658" y="45">baseline</text>
+    <rect x="722" y="34" width="13" height="13" fill="#2ea44f"/><text x="740" y="45">adopted</text>
+    <rect x="800" y="34" width="13" height="13" fill="#e8a33d"/><text x="818" y="45">rejected</text>
+  </g>
+
+  <line x1="70" y1="360" x2="895" y2="360" stroke="#333" stroke-width="1.4"/>
+  <text x="24" y="440" font-size="10.5" fill="#888">Source: data/ab-results.csv · single box, single version · not a cross-hardware baseline</text>
+</svg>

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "R1-baseline-tailoff",
+    "note": "Baseline: route tail skip OFF (the 0.2.17+ default). Pin every other switch identical to the adopted config.",
+    "env": { "STRATA_ROUTE_TAIL_SKIP": "0" }
+  },
+  {
+    "name": "R2-tail7",
+    "note": "Adopted: STRATA_ROUTE_TAIL_SKIP=7. Expect ~+21%..+24% decode vs baseline on this box.",
+    "env": { "STRATA_ROUTE_TAIL_SKIP": "7" }
+  },
+  {
+    "name": "R3-suffixdraft64",
+    "note": "Rejected: prompt-lookup drafting. Draft accept ~6/8 yet net slower (expert stream is the bottleneck).",
+    "env": { "STRATA_ROUTE_TAIL_SKIP": "7" },
+    "set": { "--suffix-draft": 64 }
+  },
+  {
+    "name": "B3-convcache4096",
+    "note": "Rejected: double the multi-turn conversation cache. No gain.",
+    "env": { "STRATA_ROUTE_TAIL_SKIP": "7" },
+    "set": { "--conversation-cache-mib": 4096 }
+  },
+  {
+    "name": "B5-kvq4",
+    "note": "Rejected: KV int8 -> q4_0. Saves RAM but long-doc TTFT degrades (~7.2 -> 10.3 s).",
+    "env": { "STRATA_ROUTE_TAIL_SKIP": "7" },
+    "set": { "--kv": "q4_0" }
+  },
+  {
+    "name": "C2-sm75off",
+    "note": "Keep-ON check: STRATA_SM75_PERF=0. Re-test flat = no gain; keep the default ON.",
+    "env": { "STRATA_ROUTE_TAIL_SKIP": "7", "STRATA_SM75_PERF": "0" }
+  },
+  {
+    "name": "C3-dotx4off",
+    "note": "Keep-ON check: STRATA_DOT_X4=0. Costs 10-13%; keep the default ON.",
+    "env": { "STRATA_ROUTE_TAIL_SKIP": "7", "STRATA_DOT_X4": "0" }
+  }
+]

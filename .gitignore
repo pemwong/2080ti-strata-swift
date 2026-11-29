@@ -1,0 +1,38 @@
+# Local engine artifacts / model weights (do NOT commit)
+*.gguf
+*.bin
+*.safetensors
+Strata-data/
+models/
+packs/
+
+# Engine logs & per-run artifacts
+*.log
+sweep-*.server.log
+out-*.txt
+cfgs/
+*.bak
+*.bak-*
+cfg-backup-*.json
+
+# Secrets — never commit real keys
+config/*.local.json
+config/*.json
+!config/*.example.json
+*.env
+.env*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+
+# Scratch
+_tmp/
+*.tmp
