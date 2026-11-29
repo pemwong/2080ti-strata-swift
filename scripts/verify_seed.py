@@ -11,7 +11,7 @@ Usage:
     python verify_seed.py [--port 8000] [--model NAME] [--prompt TEXT] [--n 8]
 
 This script is a contribution helper, not part of any benchmark; it touches no
-engine code. Reproduction context: https://github.com/pemwong/2808ti-strata-swift
+engine code. Reproduction context: https://github.com/pemwong/2080ti-strata-swift
 """
 import json, argparse, urllib.request, hashlib
 
